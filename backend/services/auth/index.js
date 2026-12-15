@@ -4,10 +4,10 @@ import connectDB from "./config/db.js"
 
 dotenv.config()
 
+app.use(express.json())
+const app = express() 
 
 const PORT = process.env.PORT
-
-const app = express() 
 
 app.get('/', (req,res)=>{
     res.json({

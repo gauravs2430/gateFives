@@ -1,1 +1,8 @@
+# . env secter keys
 .env
+
+# Google auth secret keys
+serviceAccountKey.json
+
+node_modules/
+.DS_Store
