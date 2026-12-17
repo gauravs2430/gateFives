@@ -8,18 +8,20 @@ import api from "../utils/axios.js"
 function App() {
   const handleLogin = async (token)=>{
     try{
-      const response = await api.post("/auth/login/", {token},{
+      const response = await api.post("/auth/login/", token,{
         withCredentials: true
       })
+      console.log(response)
     }
-    catch{
-
+    catch(error){
+      console.log(`error : ${error}`)
     }
   }
 
   const googleLogin = async ()=>{
     const data = await signInWithPopup(auth,googleProvider)
-    handleLogin(data.user.getIdToken())
+    const token = (data.user.getIdToken())
+    handleLogin(token)
   }
   return (
     <>
