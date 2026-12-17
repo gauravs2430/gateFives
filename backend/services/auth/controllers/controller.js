@@ -1,5 +1,5 @@
 import { getAuth } from "firebase-admin/auth";
-import app from "../config/firebase.js";
+import {app} from "../config/firebase.js";
 import User from "../models/user.model.js";
 import crypto from "node:crypto";
 
@@ -30,7 +30,7 @@ export const login = async (req, res) => {
         sameSite: "strict"
     })
 
-    return res.status(200).json(user)
+    return res.status(200).json({user})
 
   } catch (error) {
     console.log( `error : ${error}`)
