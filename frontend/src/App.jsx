@@ -2,12 +2,24 @@ import { signInWithPopup } from 'firebase/auth'
 import { useState } from 'react'
 import {auth} from "../utils/firebase"
 import {googleProvider} from "../utils/firebase"
+import api from "../utils/axios.js"
 
 
 function App() {
+  const handleLogin = async (token)=>{
+    try{
+      const response = await api.post("/auth/login/", {token},{
+        withCredentials: true
+      })
+    }
+    catch{
+
+    }
+  }
+
   const googleLogin = async ()=>{
     const data = await signInWithPopup(auth,googleProvider)
-    console.log(data)
+    handleLogin(data.user.getIdToken())
   }
   return (
     <>
